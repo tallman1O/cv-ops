@@ -1,21 +1,10 @@
 import chalk from "chalk";
 import { Command } from "commander";
 import inquirer from "inquirer";
-import os from "os";
 import { resolve } from "path";
 import { existsSync, readFileSync } from "fs";
-
-const expandTilde = (path: string): string => {
-  const trimmed = path.trim();
-  if (trimmed.startsWith("~")) {
-    return trimmed.replace("~", os.homedir());
-  }
-  if (trimmed.startsWith("/")) {
-    return trimmed; // already absolute, leave as-is
-  }
-  return resolve(os.homedir(), trimmed); // relative input, assume relative to home
-};
-
+import { expandTilde } from "../utils/get-absolute-path";
+import { PDFParse } from "pdf-parse";
 
 export const ImportCommand = new Command("import")
   .description("Import your resume in .pdf format.")
@@ -42,15 +31,20 @@ export const ImportCommand = new Command("import")
 
             return true;
           } catch (error) {
-            return "File not found or unreadable at that path.";
+            console.log(chalk.red("Failed to load resume: ", error));
+            throw error;
           }
-
         },
       },
     ]);
-    
+
     const fullPath = resolve(expandTilde(answers.path.trim()));
     const dataBuffer = readFileSync(fullPath);
+    const parser = new PDFParse({ data: dataBuffer });
+    const result = await parser.getText();
+
+    await parser.destroy();
+    console.log(result.text);
 
     console.log(chalk.green(`✔ Resume loaded from ${fullPath}`));
   });

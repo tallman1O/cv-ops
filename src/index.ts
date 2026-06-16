@@ -2,7 +2,8 @@
 
 import { Command } from "commander";
 import gradient from "gradient-string";
-import { ImportCommand } from "./commands/import";
+import { select } from "@inquirer/prompts";
+import { ImportCommand } from "./services/import";
 
 const program = new Command();
 
@@ -18,23 +19,52 @@ const programName = gradient(["pink", "blue"]).multiline(`
                                          ░██                   
                                          ░██                   
                                                                
-  `);
+`);
 
-console.log(programName);
+const main = async () => {
+  try {
+    console.log(programName);
 
-program
-  .option("-d, --debug", "output extra debugging information")
-  .option("-f, --file <path>", "specify the file to process")
-  .option("-t, --timeout <seconds>", "specify the timeout in seconds", "60")
-  .option("-v, --verbose", "enable verbose output")
+    program.addCommand(ImportCommand);
 
-  program.addCommand(ImportCommand); 
-  
-program.parse()
+    // If a command was supplied, let Commander handle it.
+    if (process.argv.length > 2) {
+      await program.parseAsync(process.argv);
+      return;
+    }
 
-const options = program.opts();
+    // Otherwise show the interactive menu.
+    const selectedOperation = await select({
+      message: "Select an operation to perform",
+      choices: [
+        {
+          name: "Edit for projects",
+          value: "project",
+          description: "Tailor your projects section",
+        },
+        {
+          name: "Edit for experience",
+          value: "experience",
+          description: "Tailor your experience section",
+        },
+        {
+          name: "Edit for job description",
+          value: "jd",
+          description: "Tailor resume to a job description",
+        },
+        {
+          name: "Make ATS friendly",
+          value: "ats",
+          description: "Improve ATS compatibility",
+        },
+      ],
+    });
 
-if (options.debug) {
-  console.log("debug mode is active");
-  console.log("Options: ", options);
-}
+    console.log("Selected:", selectedOperation);
+  } catch (error) {
+    console.error(error);
+    process.exit(1);
+  }
+};
+
+main()
