@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "name": "Mehul Uttam",
+    "location": "Pune, India",
+    "email": "mehulsavio@gmail.com",
+    "phone": "+917016816220",
+    "linkedin": "mehul.codes"
+  },
+  "skills": {
+    "languages": [
+      "JavaScript",
+      "Python",
+      "Java"
+    ],
+    "frontend": [
+      "React",
+      "Next.js",
+      "TailwindCSS",
+      "Zustand",
+      "Framer Motion"
+    ],
+    "backend": [
+      "Node",
+      "Express",
+      "Django Rest Framework"
+    ],
+    "databasesAndCloud": [
+      "MySQL",
+      "PostgreSQL",
+      "MongoDB",
+      "Firebase",
+      "NeonDB",
+      "DrizzleORM",
+      "AWS"
+    ],
+    "tools": [
+      "Git",
+      "GitLab",
+      "GitHub",
+      "Postman",
+      "Docker",
+      "Jira",
+      "Jupyter Notebook",
+      "Figma"
+    ],
+    "other": [
+      "REST APIs",
+      "Machine Learning",
+      "Deep Learning"
+    ]
+  },
+  "experience": [
+    {
+      "role": "Frontend Developer Intern",
+      "company": "Byteswrite",
+      "location": "Pune, Maharashtra",
+      "startDate": "Jul 2024",
+      "endDate": "Sept 2024",
+      "bullets": [
+        "Led the transition of the product’s tech stack from React to Next.js, enhancing performance, SEO capabilities, and developer efficiency.",
+        "Handled full-stack responsibilities including implementing modern UI components and developing basic backend functionalities for seamless integration with cross-functional teams.",
+        "Optimized development workflow by improving code structure and ensuring maintainability."
+      ]
+    },
+    {
+      "role": "SDE Intern",
+      "company": "Repos 2",
+      "location": "Pune, Maharashtra",
+      "startDate": "Jul 2025",
+      "endDate": "Present",
+      "bullets": [
+        "Developed and optimized client-facing applications for performance and scalability, enhancing user experience and system reliability.",
+        "Integrated Razorpay and HDFC payment gateways while collaborating with backend and QA teams to test, debug, and deliver seamless payment solutions."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Prepmate",
+      "techStack": [
+        "Next.js",
+        "TailwindCSS",
+        "Gemini AI",
+        "NeonDB",
+        "Clerk"
+      ],
+      "bullets": [
+        "Built an AI-powered mock interview platform for simulating realistic interviews and offering personalized feedback.",
+        "Enhanced user preparation and confidence through tailored suggestions and performance analytics."
+      ]
+    },
+    {
+      "name": "D2C - Design 2 Code",
+      "techStack": [
+        "Next.js",
+        "TailwindCSS",
+        "Zustand",
+        "Openrouter.ai",
+        "NeonDB"
+      ],
+      "bullets": [
+        "Developed a full-stack web application enabling users to upload wireframes and generate production-ready code using AI.",
+        "Integrated multiple AI-based wireframe-to-code generation and real-time project management, enhancing developer productivity."
+      ]
+    },
+    {
+      "name": "Traffic Flow Prediction",
+      "techStack": [
+        "Jupyter Notebook",
+        "Scikit-Learn",
+        "FastAPI",
+        "Next.js"
+      ],
+      "linkLabel": "Github Repo",
+      "bullets": [
+        "Developed a traffic flow prediction model using Random Forest with Next.js frontend and FastAPI backend to forecast traffic patterns based on weather, area, and road data."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "MIT World Peace University",
+      "degree": "B.Tech in Computer Science with AIDS",
+      "startDate": "Nov 2022",
+      "endDate": "Sept 2026",
+      "coursework": [
+        "Computer Networks",
+        "Database Management Systems",
+        "Operating System",
+        "Design and Analysis of Algorithm",
+        "OOPS",
+        "Data Visualization with Python",
+        "Machine Learning",
+        "Big Data Technologies"
+      ]
+    }
+  ]
+}

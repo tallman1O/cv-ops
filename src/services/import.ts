@@ -1,10 +1,13 @@
 import chalk from "chalk";
 import { Command } from "commander";
 import inquirer from "inquirer";
+import ora from "ora";
 import { resolve } from "path";
 import { existsSync, readFileSync } from "fs";
 import { expandTilde } from "../utils/get-absolute-path";
 import { PDFParse } from "pdf-parse";
+import { extractResumeFromText } from "./parse-resume"
+import { saveResume } from "../types/resume"
 
 export const ImportCommand = new Command("import")
   .description("Import your resume in .pdf format.")
@@ -39,12 +42,22 @@ export const ImportCommand = new Command("import")
     ]);
 
     const fullPath = resolve(expandTilde(answers.path.trim()));
-    const dataBuffer = readFileSync(fullPath);
-    const parser = new PDFParse({ data: dataBuffer });
-    const result = await parser.getText();
+    const spinner = ora("Reading resume...").start();
 
-    await parser.destroy();
-    console.log(result.text);
+    try {
+      const dataBuffer = readFileSync(fullPath);
+      const parser = new PDFParse({ data: dataBuffer });
+      const result = await parser.getText();
+      await parser.destroy();
 
-    console.log(chalk.green(`✔ Resume loaded from ${fullPath}`));
+      spinner.text = "Extracting structured data with AI...";
+      const resume = await extractResumeFromText(result.text);
+
+      saveResume(resume);
+
+      spinner.succeed(chalk.green(`Resume imported and saved to data/resume.json`));
+    } catch (error) {
+      spinner.fail(chalk.red("Failed to import resume."));
+      throw error;
+    }
   });
